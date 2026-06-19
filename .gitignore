@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data (created by the user, never committed)
+config.json
+mailsearch.db
+mailsearch.db-shm
+mailsearch.db-wal
+.token_cache.bin
+server.pid
+server.log
+
+# PyInstaller artifacts
+build/
+dist/
+*.spec.bak
+
+# Local zip
+mailsearch-anywhere.zip

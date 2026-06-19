@@ -1,0 +1,58 @@
+name: Build Windows executable
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build single-file exe
+        shell: cmd
+        run: |
+          pyinstaller --onefile --console --name MailSearch ^
+            --collect-submodules backends ^
+            --collect-submodules keyring ^
+            --hidden-import keyring.backends.Windows ^
+            --hidden-import keyring.backends.fail ^
+            --hidden-import pypdf ^
+            --hidden-import docx ^
+            --hidden-import openpyxl ^
+            --hidden-import pptx ^
+            --hidden-import xlrd ^
+            --hidden-import striprtf.striprtf ^
+            --hidden-import win32com.client ^
+            --hidden-import pythoncom ^
+            mailsearch.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MailSearch-Windows
+          path: dist/MailSearch.exe
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/MailSearch.exe
+          generate_release_notes: true
