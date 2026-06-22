@@ -129,6 +129,20 @@ wizard nogmaals te draaien. Bestaande indexering blijft behouden;
 alleen de configuratie wordt overschreven. Wachtwoorden in de
 keychain blijven ook staan.
 
+## Mac: Desktop-shortcut (optioneel)
+
+Eén-klik openen vanaf je Desktop / Dock:
+
+```
+extras/install-mac-desktop-app.command
+```
+
+Dubbelklik dat ene bestand. Het zet een **`MailSearch.app`** op je
+Desktop met deze slimme logica:
+
+- server draait al → opent direct je browser-tab
+- server draait niet → opent `start.command` in Terminal (auto-sync + start)
+
 ### App-wachtwoord maken
 
 | Provider | Waar |
